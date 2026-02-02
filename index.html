@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Yash ❤️ — My Valentine</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(to bottom, #0f001a, #1a0033, #330033);
+      color: #fff;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 0 50px;
+    }
+
+    header h1 {
+      font-size: clamp(3rem, 9vw, 6rem);
+      color: #ff99cc;
+      text-shadow: 0 0 35px rgba(255, 105, 180, 0.7);
+      margin-bottom: 16px;
+    }
+
+    header p {
+      font-size: 1.5rem;
+      opacity: 0.92;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin: 60px 0;
+      justify-items: center;
+    }
+
+    .photo-card {
+      width: 300px;
+      height: 300px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .photo-card:hover {
+      transform: scale(1.06) translateY(-10px);
+      box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    section {
+      margin: 90px 0;
+      padding: 50px 40px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+    }
+
+    section h2 {
+      color: #ff99cc;
+      font-size: 2.6rem;
+      margin-bottom: 1.8em;
+      text-align: center;
+    }
+
+    .letter p {
+      font-size: 1.25rem;
+      max-width: 800px;
+      margin: 0 auto 1.8em;
+      opacity: 0.93;
+    }
+
+    /* Clickable Likes Cards */
+    .likes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .like-card {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 24px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 153, 204, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .like-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(255, 105, 180, 0.3);
+      border-color: #ff99cc;
+    }
+
+    .like-card h3 {
+      font-size: 1.4rem;
+      color: #ffd1dc;
+      margin-bottom: 12px;
+    }
+
+    .like-card .details {
+      display: none;
+      margin-top: 16px;
+      font-size: 1.05rem;
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+
+    .like-card.active .details {
+      display: block;
+    }
+
+    /* Moments grid */
+    .moments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .moment {
+      background: rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .moment p {
+      font-size: 1.15rem;
+      opacity: 0.9;
+    }
+
+    /* Promises */
+    .promises {
+      text-align: center;
+      font-size: 1.3rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .promises li {
+      margin: 1.2em 0;
+      padding-left: 2em;
+      position: relative;
+    }
+
+    .promises li::before {
+      content: "♾️ ";
+      position: absolute;
+      left: 0;
+    }
+
+    .question {
+      text-align: center;
+      margin: 120px 0 80px;
+    }
+
+    .question h2 {
+      font-size: 3.5rem;
+      margin-bottom: 2rem;
+      color: #ffd1dc;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      justify-content: center;
+      margin: 60px 0;
+    }
+
+    button {
+      padding: 20px 56px;
+      font-size: 1.7rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yes {
+      background: #ff2d55;
+      color: white;
+      box-shadow: 0 12px 40px rgba(255, 45, 85, 0.6);
+    }
+
+    #yes:hover {
+      transform: scale(1.14);
+      box-shadow: 0 20px 60px rgba(255, 45, 85, 0.8);
+    }
+
+    #no {
+      background: white;
+      color: #ff2d55;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    #no:hover {
+      background: #fff0f5;
+    }
+
+    .love-message {
+      display: none;
+      text-align: center;
+      font-size: 3.2rem;
+      color: #ff99cc;
+      text-shadow: 0 0 40px rgba(255, 153, 204, 0.8);
+      margin: 100px 0;
+      animation: popIn 1.3s ease-out;
+    }
+
+    @keyframes popIn {
+      0%   { transform: scale(0.3); opacity: 0; }
+      60%  { transform: scale(1.18); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    footer {
+      text-align: center;
+      padding: 80px 0 120px;
+      opacity: 0.85;
+      font-size: 1.2rem;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      font-size: 2rem;
+      pointer-events: none;
+      animation: float linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes float {
+      from { transform: translateY(110vh) rotate(0deg); opacity: 0.75; }
+      to   { transform: translateY(-30vh) rotate(900deg); opacity: 0; }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(130vh) rotate(1800deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <header>
+      <h1>Hey Yash ❤️</h1>
+      <p>My favorite notification, my safest place, my everything ♾️</p>
+    </header>
+
+    <div class="photos">
+      <div class="photo-card">
+        <img src="couple.jpg" alt="Our favorite moment">
+      </div>
+      <div class="photo-card">
+        <img src="couple2.jpg" alt="Another memory">
+      </div>
+    </div>
+
+    <section class="letter">
+      <h2>My Dearest Yash,</h2>
+      <p>
+        Every time I think about you, my heart does that stupid little happy jump.<br><br>
+        From random 3 a.m. talks to stealing glances when we’re with friends — you make the world feel softer, brighter, better.<br><br>
+        Thank you for choosing me every day. I want to keep choosing you forever.<br><br>
+        With all the love in my heart,<br>Anamya 🌸
+      </p>
+    </section>
+
+    <section class="likes">
+      <h2>Things I Adore About You</h2>
+      <div class="likes-grid">
+        <div class="like-card" onclick="this.classList.toggle('active')">
+          <h3>Your sparkling eyes</h3>
+          <div class="details">Especially when you're excited or teasing me — they light up my whole day 💫</div>
+        </div>
+        <div class="like-card" onclick="this.classList.toggle('active')">
+          <h3>Your hugs</h3>
+          <div class="details">They feel like home. The best place in the world is your arms 🫂</div>
+        </div>
+        <div class="like-card" onclick="this.classList.toggle('active')">
+          <h3>Your laugh</h3>
+          <div class="details">It's contagious and makes me forget every worry instantly 😄</div>
+        </div>
+        <div class="like-card" onclick="this.classList.toggle('active')">
+          <h3>Your silly dance moves</h3>
+          <div class="details">Terrible? Maybe. Adorable? 100%. Never stop dancing with me 💃🕺</div>
+        </div>
+        <div class="like-card" onclick="this.classList.toggle('active')">
+          <h3>How you really listen</h3>
+          <div class="details">You make me feel heard and understood — that's rare and precious 🤍</div>
+        </div>
+        <div class="like-card" onclick="this.classList.toggle('active')">
+          <h3>Your 2 a.m. texts</h3>
+          <div class="details">Random thoughts, memes, "I miss you" — they make my heart race every time 📱💕</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Our Favorite Moments</h2>
+      <div class="moments-grid">
+        <div class="moment">
+          <p>First long call that lasted till sunrise</p>
+        </div>
+        <div class="moment">
+          <p>When you surprised me with my favorite snack</p>
+        </div>
+        <div class="moment">
+          <p>That rainy evening we just talked under one umbrella</p>
+        </div>
+        <div class="moment">
+          <p>Watching stars and planning silly future adventures</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why February 14th?</h2>
+      <p style="text-align:center; font-size:1.3rem; max-width:800px; margin:0 auto; opacity:0.9;">
+        Because it's the perfect excuse to tell you officially what I already feel every single day:<br>
+        You're my person. And I want the world to know I'm yours 💗
+      </p>
+    </section>
+
+    <section class="promises">
+      <h2>My Little Promises to You</h2>
+      <ul>
+        <li>To always be your biggest cheerleader</li>
+        <li>To laugh at your bad jokes (most of them anyway 😜)</li>
+        <li>To hold your hand through every storm</li>
+        <li>To keep making playlists for our car rides</li>
+        <li>To love you louder on the hard days</li>
+        <li>To choose you — again and again ♾️</li>
+      </ul>
+    </section>
+
+    <div class="question">
+      <h2>Will you be my Valentine? 🌹</h2>
+
+      <div class="buttons">
+        <button id="yes" onclick="sayYes()">Yes 💘</button>
+        <button id="no" onmouseover="runAway()" onclick="noSaysSomething()">No 😳</button>
+      </div>
+
+      <div class="love-message" id="love">
+        Yayyyy!!! 😍💖<br>
+        I knew your heart would say yes ♾️<br>
+        Forever yours — Anamya
+      </div>
+    </div>
+
+    <footer>
+      Made with all my love • February 2026
+    </footer>
+
+  </div>
+
+  <audio id="song" loop>
+    <source src="ktmbk.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Floating hearts
+    for (let i = 0; i < 20; i++) {
+      let h = document.createElement("div");
+      h.className = "heart";
+      h.innerHTML = "❤️";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.animationDuration = (10 + Math.random() * 14) + "s";
+      h.style.animationDelay = Math.random() * 8 + "s";
+      document.body.appendChild(h);
+    }
+
+    // No button fun
+    const noPhrases = [
+      "No? 🥺", "Reallyyy? 😢", "One more chance? 💭",
+      "You can't resist forever 😏", "Pretty please 🥹", "Okay… but yes? 😜"
+    ];
+    let noCount = 0;
+
+    function runAway() {
+      const noBtn = document.getElementById("no");
+      const x = (Math.random() - 0.5) * 500;
+      const y = (Math.random() - 0.5) * 240;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      document.getElementById("yes").style.transform = `scale(${1 + noCount * 0.09})`;
+    }
+
+    function noSaysSomething() {
+      const noBtn = document.getElementById("no");
+      noBtn.textContent = noPhrases[noCount % noPhrases.length];
+      noCount++;
+      runAway();
+    }
+
+    // Yes
+    function sayYes() {
+      document.getElementById("love").style.display = "block";
+      document.getElementById("no").style.display = "none";
+      document.getElementById("song").play().catch(() => {});
+      createConfetti();
+    }
+
+    // Confetti
+    function createConfetti() {
+      for (let i = 0; i < 140; i++) {
+        let c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.top = "-15vh";
+        c.style.background = `hsl(${Math.random() * 360}, 95%, 65%)`;
+        c.style.animationDuration = (2.5 + Math.random() * 3) + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 7000);
+      }
+    }
+
+    // Music on interaction
+    document.body.addEventListener('click', () => {
+      document.getElementById("song").play().catch(() => {});
+    }, { once: true });
+  </script>
+
+</body>
+</html>
